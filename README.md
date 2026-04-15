@@ -23,6 +23,12 @@ New Wheels is a vehicle resale company that provides end-to-end services from ve
 - What is the average discount by credit card type?
 - What is the average shipping time by quarter?
 
+## Key Findings
+- Customer distribution varied across states, indicating regional differences in demand.
+- Customer preferences differed by vehicle maker.
+- Quarterly trends in orders and revenue helped evaluate business performance over time.
+- Customer feedback, discounts, and shipping time provided additional insight into operational and service quality.
+
 ## Skills Demonstrated
 - Writing SQL queries using joins, subqueries, aggregation, and window functions
 - Analyzing business performance using structured data
