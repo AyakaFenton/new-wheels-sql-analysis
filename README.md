@@ -1,41 +1,71 @@
-# New Wheels SQL Analysis
+# New-Wheels SQL Business Analysis
+
+**Tools:** SQL · SQLite &nbsp;|&nbsp; **Type:** Business Intelligence / Data Analysis
+
+---
 
 ## Overview
-This project analyzes customer, product, and order data for New Wheels, a vehicle resale company, using SQL.
 
-## Objective
-The goal of this project is to answer key business questions related to customer distribution, vehicle preferences, sales trends, revenue, discounts, customer feedback, and shipping performance.
+New-Wheels is a vehicle resale company offering end-to-end services from vehicle listing to delivery and after-sales support. The company faced steadily declining sales and worsening customer feedback. Leadership requested a **quarterly business report** to diagnose the root causes and inform corrective action.
 
-## Tools Used
-- SQL
-- SQLite
-- Data Analysis
-- Business Reporting
+This project simulates a real-world data analyst task: writing SQL queries against a relational database, extracting KPIs, and delivering actionable business recommendations.
 
-## Business Context
-New Wheels is a vehicle resale company that provides end-to-end services from vehicle listing to shipping and after-sales feedback collection. The company experienced declining sales and negative customer feedback, and leadership needed a quarterly business report to better understand business performance. This project was completed as part of a school assignment based on that business case.
-
-## Key Questions
-- How are customers distributed across states?
-- Which vehicle makers are most preferred by customers?
-- What are the quarterly trends in orders and net revenue?
-- How does customer feedback vary by quarter?
-- What is the average discount by credit card type?
-- What is the average shipping time by quarter?
+---
 
 ## Key Findings
-- Customer distribution varied across states, indicating regional differences in demand.
-- Customer preferences differed by vehicle maker.
-- Quarterly trends in orders and revenue helped evaluate business performance over time.
-- Customer feedback, discounts, and shipping time provided additional insight into operational and service quality.
 
-## Skills Demonstrated
-- Writing SQL queries using joins, subqueries, aggregation, and window functions
-- Analyzing business performance using structured data
-- Interpreting results and summarizing business insights
-- Translating query results into recommendations
+| Metric | Finding |
+|---|---|
+| Total customers | 994 |
+| Total net revenue | $124,714,086 |
+| Order volume decline | **−36%** from Q1 to Q4 (310 → 199 orders) |
+| Revenue decline | **−41%** from Q1 to Q4 ($39.4M → $23.3M) |
+| Customer dissatisfaction | Rose from **22% in Q1 to 60% in Q4** |
+| Average shipping time | Deteriorated from **57 days (Q1) to 174 days (Q4)** |
+| Top vehicle maker | Chevrolet (83 customers) |
+
+> **Root cause identified:** The sharp increase in shipping time (57 → 174 days) strongly correlates with the decline in customer satisfaction and order volume, suggesting operational/logistics failures as the primary driver of business deterioration.
+
+---
+
+## Business Recommendations
+
+1. **Fix logistics first** — Shipping time tripled over the year; optimizing supply chain and logistics partnerships is the highest-priority intervention.
+2. **Investigate Q2 drop-off** — Revenue fell ~17% in Q2, the steepest single-quarter decline; identifying the trigger could prevent recurrence.
+3. **Targeted retention campaigns** — With dissatisfaction at 60% in Q4, loyalty programs and proactive customer outreach are needed to stabilize demand.
+4. **Reassess discount strategy** — Average discounts are nearly uniform across all 16 credit card types (~0.58–0.64%), suggesting the current discount model is not driving differentiated purchasing behavior.
+
+---
+
+## SQL Techniques Demonstrated
+
+- `JOIN` across multiple tables (customer, order, product)
+- Subqueries and nested `SELECT` statements
+- Aggregation: `COUNT`, `SUM`, `AVG`, `GROUP BY`
+- Window functions: `LAG()`, `RANK() OVER (PARTITION BY ...)`
+- Date arithmetic with `JULIANDAY()`
+- Conditional aggregation with `CASE WHEN`
+- Quarter-over-quarter percentage change calculation
+
+---
 
 ## Files
-- SQL queries
-- Project report / screenshots
-- README
+
+| File | Description |
+|---|---|
+| `New_Wheels_SQL_Report.pdf` | Full project report with all queries, outputs, and insights |
+
+---
+
+## Business Questions Answered
+
+1. Customer distribution across states
+2. Top 5 preferred vehicle makers
+3. Most preferred vehicle maker per state (with tie handling via `RANK()`)
+4. Overall and quarterly average customer ratings
+5. Quarterly feedback distribution and dissatisfaction trend
+6. Quarterly order volume trend
+7. Net revenue and quarter-over-quarter % change
+8. Combined revenue and order trend analysis
+9. Average discount by credit card type
+10. Average shipping time by quarter
